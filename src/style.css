@@ -128,7 +128,8 @@ footer { background: var(--ink); color: #fff; padding-bottom: env(safe-area-inse
   border-radius: 24px;
 }
 .score button:focus-visible, .reset:focus-visible { outline-color: var(--mango); outline-offset: -3px; }
-.reset { width: 100%; min-height: 44px; font-size: 0.9375rem; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; max-width: 620px; margin: 0 auto; padding: 0 20px; font-size: 0.875rem; }
+.reset { min-height: 44px; padding: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
 /* How to play */
 header { text-align: left; }

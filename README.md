@@ -4,6 +4,12 @@ A Bisaya charades game for two groups, with 375 everyday situations to act out. 
 
 **Play: https://tylerbert31.github.io/charade/**
 
+<p>
+  <img src="docs/game.png" width="240" alt="A situation ready to act out, with the timer set to one minute" />
+  <img src="docs/timer.png" width="240" alt="The timer running with the situation hidden" />
+  <img src="docs/how-to-play.png" width="240" alt="The How to play instructions" />
+</p>
+
 ## How to play
 
 1. Split into two groups. Each round, the group playing picks 1 or 2 actors.
@@ -37,3 +43,11 @@ npm run dev
 ```
 
 Built with React and Vite. Every push to `main` deploys to GitHub Pages through GitHub Actions.
+
+### Social preview image
+
+The image shown when the link is shared is `public/og.png` (1200 × 630). Replace the file and push. The build adds a new version to its URL, so apps don't reuse the old cached image.
+
+---
+
+Made by Tyler Bert with Claude.

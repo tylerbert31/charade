@@ -235,9 +235,12 @@ export default function App() {
           <Score name="Group 1" value={scores[0]} onChange={(by) => changeScore(0, by)} />
           <Score name="Group 2" value={scores[1]} onChange={(by) => changeScore(1, by)} />
         </div>
-        <button className="reset" onClick={resetScores}>
-          {confirmReset ? 'Tap again to reset scores' : 'Reset scores'}
-        </button>
+        <div className="foot">
+          <p>Made by Tyler Bert with Claude</p>
+          <button className="reset" onClick={resetScores}>
+            {confirmReset ? 'Tap to confirm' : 'Reset scores'}
+          </button>
+        </div>
       </footer>
     </div>
   )
