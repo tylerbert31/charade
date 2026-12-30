@@ -1,6 +1,6 @@
 # Charade
 
-A Bisaya charades game for two groups, with 165 everyday situations to act out. It runs in the browser on any phone, with nothing to install.
+A Bisaya charades game for two groups, with 375 everyday situations to act out. It runs in the browser on any phone, with nothing to install.
 
 **Play: https://tylerbert31.github.io/charade/**
 
