@@ -1,0 +1,137 @@
+:root {
+  --sky: #6ccbf3;
+  --ink: #14213d;
+  --mango: #ffd23f;
+  --red: #d62839;
+  --green: #0f7a4a;
+  --display: 'Lilita One', system-ui, sans-serif;
+  --sag: 34px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--sky);
+  color: var(--ink);
+  font: 400 1.0625rem/1.45 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: var(--sky);
+  transition: background-color 0.3s;
+}
+.app.done { background: var(--mango); }
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+button:disabled { cursor: default; opacity: 0.45; }
+
+/* Banderitas: the time left */
+.bunting { position: relative; height: 88px; margin-top: env(safe-area-inset-top); }
+.bunting svg { position: absolute; inset: 0 0 auto; width: 100%; height: var(--sag); overflow: visible; }
+.bunting path { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.flag {
+  position: absolute;
+  width: 6.6%;
+  max-width: 64px;
+  height: 42px;
+  translate: -50% 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: var(--red);
+  transition: transform 0.9s cubic-bezier(0.5, 0, 0.9, 0.6), opacity 0.9s ease-in;
+}
+.flag:nth-of-type(4n + 2) { background: var(--mango); }
+.flag:nth-of-type(4n + 3) { background: var(--green); }
+.flag:nth-of-type(4n) { background: #fff; }
+.flag.down { transform: translateY(45vh) rotate(130deg); opacity: 0; pointer-events: none; }
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+h1 { font: 400 1.75rem/1 var(--display); }
+
+.card {
+  flex: 1;
+  min-height: 176px;
+  max-height: 300px;
+  padding: 24px 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 6px;
+}
+.card p { margin: auto; }
+.situation { font: 400 clamp(1.9rem, 8.6vw, 3rem)/1.12 var(--display); text-wrap: balance; }
+.hint { max-width: 26ch; font-size: 1.125rem; text-wrap: balance; }
+.link { min-height: 44px; padding: 0 20px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+.clock { font: 400 clamp(4.5rem, 24vw, 7rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+.clock.urgent { color: #a30f20; }
+.done .clock { font-size: clamp(3.25rem, 15vw, 5rem); padding: 0.2em 0; }
+
+.durations { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.durations button { min-height: 44px; padding: 0; font-weight: 700; font-size: 0.9375rem; border-radius: 6px; white-space: nowrap; }
+.durations button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.big { min-height: 60px; padding: 0 8px; font: 400 1.375rem/1 var(--display); border-radius: 30px; }
+.primary { background: var(--ink); color: #fff; }
+.plain { background: #fff; }
+.big:active, .score-buttons button:active { transform: scale(0.96); }
+
+footer { background: var(--ink); color: #fff; padding-bottom: env(safe-area-inset-bottom); text-align: center; }
+.scores { display: grid; grid-template-columns: 1fr 1fr; }
+.score {
+  padding: 12px 16px 16px;
+  display: grid;
+  justify-items: center;
+  background: var(--red);
+}
+.score + .score { background: var(--green); }
+.score h2 { font-size: 1.0625rem; font-weight: 700; }
+.score output { font: 400 3.25rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.score-buttons { display: flex; gap: 12px; }
+.score-buttons button {
+  width: 60px;
+  height: 48px;
+  font: 400 1.75rem/1 var(--display);
+  color: var(--ink);
+  background: #fff;
+  border-radius: 24px;
+}
+.score button:focus-visible, .reset:focus-visible { outline-color: var(--mango); outline-offset: -3px; }
+.reset { width: 100%; min-height: 44px; font-size: 0.9375rem; }
+
+@media (min-width: 700px) {
+  :root { --sag: 60px; }
+  .bunting { height: 130px; }
+  .flag { height: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
