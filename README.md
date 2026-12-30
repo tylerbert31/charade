@@ -1,12 +1,37 @@
 # Charade
 
-Charades with everyday situations in Bisaya. Play it at https://tylerbert31.github.io/charade/
+A Bisaya charades game for two groups, with 165 everyday situations to act out. It runs in the browser on any phone, with nothing to install.
 
-1. Generate a situation and let only the 1-2 actors read it.
-2. Set the time and start the timer. The situation hides itself; actors can tap Show to peek.
-3. The rest of the group guesses. Use + and - to keep score.
+**Play: https://tylerbert31.github.io/charade/**
 
-To add or change situations, edit `src/situations.js`. Every push to `main` redeploys the site.
+## How to play
 
-    npm install
-    npm run dev
+1. Split into two groups. Each round, the group playing picks 1 or 2 actors.
+2. Tap **Generate** and let only the actors read the situation.
+3. Choose a time, from 15 seconds to 10 minutes, and tap **Start timer**. The situation hides itself. Actors can tap **Show** to check it again.
+4. The actors act it out without talking while the rest of the group guesses.
+5. Use **+** and **−** to keep score for Group 1 and Group 2.
+
+Situations don't repeat until all of them have been used. Scores stay saved on your device until you reset them.
+
+## Sample situations
+
+- Nakatulog sa jeep ug nalapas
+- Nanghangyo sa tindera sa merkado
+- Nag-videoke ug taas ang score
+- Naghiwa og sibuyas ug nakahilak
+
+## Add your own situations
+
+Edit the list in [`src/situations.js`](src/situations.js). Keep each one short, common and easy to act out.
+
+## Run it locally
+
+You need Node.js 22 or later.
+
+```sh
+npm install
+npm run dev
+```
+
+Built with React and Vite. Every push to `main` deploys to GitHub Pages through GitHub Actions.
