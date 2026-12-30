@@ -14,6 +14,8 @@ A Bisaya charades game for two groups, with 375 everyday situations to act out. 
 
 Situations don't repeat until all of them have been used. Scores stay saved on your device until you reset them.
 
+The game starts on the **Regular** set. Switch to **18+** for 40 cheeky situations meant for adults.
+
 ## Sample situations
 
 - Nakatulog sa jeep ug nalapas
@@ -23,7 +25,7 @@ Situations don't repeat until all of them have been used. Scores stay saved on y
 
 ## Add your own situations
 
-Edit the list in [`src/situations.js`](src/situations.js). Keep each one short, common and easy to act out.
+Edit the list in [`src/situations.js`](src/situations.js), or [`src/spicy.js`](src/spicy.js) for the 18+ set. Keep each one short, common and easy to act out.
 
 ## Run it locally
 

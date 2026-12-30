@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { situations } from './situations.js'
+import { spicy } from './spicy.js'
 import { unlockSound, tick, buzzer } from './sound.js'
 
 const PRESETS = [30, 60, 120, 180]
@@ -66,7 +67,8 @@ function Score({ name, value, onChange }) {
 }
 
 export default function App() {
-  const [deck, setDeck] = useSaved('charade.deck', [])
+  const [used, setUsed] = useSaved('charade.used', [])
+  const [adult, setAdult] = useSaved('charade.adult', false)
   const [scores, setScores] = useSaved('charade.scores', [0, 0])
   const [duration, setDuration] = useSaved('charade.duration', 60)
   const [situation, setSituation] = useState(null)
@@ -123,12 +125,24 @@ export default function App() {
 
   // Draw without repeats until every situation has been used.
   const generate = () => {
-    let pool = deck.filter((s) => situations.includes(s))
-    if (!pool.length) pool = situations.filter((s) => s !== situation)
+    const list = adult ? spicy : situations
+    let seen = used
+    let pool = list.filter((s) => !seen.includes(s))
+    if (!pool.length) {
+      seen = used.filter((s) => !list.includes(s))
+      pool = list.filter((s) => s !== situation)
+    }
     const pick = pool[Math.floor(Math.random() * pool.length)]
-    setDeck(pool.filter((s) => s !== pick))
+    setUsed([...seen, pick])
     setSituation(pick)
     setVisible(true)
+    resetTimer()
+  }
+
+  const chooseSet = (next) => {
+    if (next === adult) return
+    setAdult(next)
+    setSituation(null)
     resetTimer()
   }
 
@@ -160,7 +174,13 @@ export default function App() {
       <Bunting fraction={msLeft / (duration * 1000)} />
 
       <main>
-        <h1>Charade</h1>
+        <header>
+          <h1>Charade</h1>
+          <div className="sets" role="group" aria-label="Situation set">
+            <button aria-pressed={!adult} disabled={active} onClick={() => chooseSet(false)}>Regular</button>
+            <button aria-pressed={adult} disabled={active} onClick={() => chooseSet(true)}>18+</button>
+          </div>
+        </header>
 
         <section className="card" aria-label="Situation">
           {!situation && <p className="hint">Generate a situation, then let only the actors read it.</p>}

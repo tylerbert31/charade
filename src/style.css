@@ -70,7 +70,11 @@ main {
   text-align: center;
 }
 
+header { display: flex; align-items: center; justify-content: space-between; }
 h1 { font: 400 1.75rem/1 var(--display); }
+.sets { display: flex; background: #fff; border-radius: 22px; }
+.sets button { min-height: 44px; padding: 0 16px; font-weight: 700; border-radius: 22px; }
+.sets button[aria-pressed='true'] { background: var(--ink); color: #fff; }
 
 .card {
   flex: 1;
