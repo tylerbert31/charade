@@ -40,7 +40,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 button:disabled { cursor: default; opacity: 0.45; }
 
 /* Banderitas: the time left */
-.bunting { position: relative; height: 88px; margin-top: env(safe-area-inset-top); }
+.bunting { position: relative; height: 76px; margin-top: env(safe-area-inset-top); }
 .bunting svg { position: absolute; inset: 0 0 auto; width: 100%; height: var(--sag); overflow: visible; }
 .bunting path { fill: none; stroke: var(--ink); stroke-width: 2.5; }
 .flag {
@@ -78,9 +78,9 @@ h1 { font: 400 1.75rem/1 var(--display); }
 
 .card {
   flex: 1;
-  min-height: 176px;
+  min-height: 136px;
   max-height: 300px;
-  padding: 24px 20px 12px;
+  padding: 16px 20px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -129,6 +129,27 @@ footer { background: var(--ink); color: #fff; padding-bottom: env(safe-area-inse
 }
 .score button:focus-visible, .reset:focus-visible { outline-color: var(--mango); outline-offset: -3px; }
 .reset { width: 100%; min-height: 44px; font-size: 0.9375rem; }
+
+/* How to play */
+header { text-align: left; }
+.help { min-height: 40px; padding: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+dialog {
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  border-radius: 6px;
+  outline: 0;
+}
+dialog::backdrop { background: rgb(20 33 61 / 0.7); }
+.help-body { padding: 24px 20px 20px; display: grid; gap: 14px; }
+.help-body h2 { font: 400 1.75rem/1 var(--display); }
+.help-body ol { padding-left: 1.5em; display: grid; gap: 8px; }
+.help-body li::marker { font-weight: 700; }
 
 @media (min-width: 700px) {
   :root { --sag: 60px; }

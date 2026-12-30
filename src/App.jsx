@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { situations } from './situations.js'
 import { spicy } from './spicy.js'
+import HowToPlay from './HowToPlay.jsx'
 import { unlockSound, tick, buzzer } from './sound.js'
 
 const PRESETS = [30, 60, 120, 180]
@@ -175,7 +176,10 @@ export default function App() {
 
       <main>
         <header>
-          <h1>Charade</h1>
+          <div>
+            <h1>Charade</h1>
+            <HowToPlay />
+          </div>
           <div className="sets" role="group" aria-label="Situation set">
             <button aria-pressed={!adult} disabled={active} onClick={() => chooseSet(false)}>Regular</button>
             <button aria-pressed={adult} disabled={active} onClick={() => chooseSet(true)}>18+</button>
